@@ -1,0 +1,19 @@
+{
+  "escolhido": "logística com pesos",
+  "regra": "valor esperado",
+  "limiar": 0.1143,
+  "precisao_media": {
+    "logística simples": 0.1857,
+    "logística com pesos": 0.1916,
+    "logística com SMOTE": 0.156,
+    "logística com subamostragem": 0.1589,
+    "floresta balanceada": 0.1569
+  },
+  "ganho_treino": {
+    "ninguém": 0,
+    "todos": -115227,
+    "projeto 12": -6811,
+    "limiar único": 31764,
+    "valor esperado": 80469
+  }
+}

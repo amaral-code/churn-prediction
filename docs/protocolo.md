@@ -36,4 +36,7 @@ regra do projeto 12 (3 ou mais chamados ou 1 atraso em 180 dias).
 
 ## Desvios
 
-Nenhum até este commit.
+1. **Antes de abrir o teste:** a logística com pesos venceu por pouco (0,1916 contra 0,1857 de precisão média;
+   diferença de 0,0060, erro padrão de 0,0055), e o peso infla a chance (37% prevista, 7% real). O cálculo em reais
+   precisa da chance verdadeira, então a chance é corrigida pela fórmula exata do peso, sem parâmetro a escolher. A
+   ordem dos clientes não muda.
