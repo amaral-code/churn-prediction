@@ -92,3 +92,11 @@ def test_lista_versionada_e_atual():
 
 def test_resultados_md_atual():
     assert (A.RAIZ / "docs/resultados.md").read_text(encoding="utf-8") == resultados_md()
+
+
+@pytest.mark.xfail(strict=True, reason="achado: cliente salvo vale 12 meses de receita, e pelo gerador fica 44")
+def test_meses_do_cliente_salvo_vem_dos_dados():
+    r = pd.read_csv(A.RAIZ / "resultados/meses_salvos.csv").set_index("conta")
+    # a estimativa com os dados do treino (28 meses) fica abaixo da verdade (44): é conservadora, e 12 está longe das duas
+    assert C.MESES == round(r.loc["20% de maior chance que ficaram", "meses"])
+    assert r.loc["20% de maior chance que ficaram", "meses"] < r.loc["verdade do gerador", "meses"]
