@@ -2,7 +2,11 @@
 import numpy as np
 import pandas as pd
 
-CUSTO, SALVA, MARGEM, MESES = 400.0, 0.20, 0.70, 12
+CUSTO, SALVA, MARGEM = 400.0, 0.20, 0.70
+# Meses de receita de um cliente salvo, até 10 anos (o horizonte do LTV do projeto 12). Era 12, premissa sem medida.
+# Estimado só com o treino: os 20% de maior chance que ficaram nos 3 meses cancelam 3,5% ao mês depois, o que dá 28
+# meses. Pela regra do gerador, o cliente salvo fica 43,7: a estimativa é conservadora (experimentos/meses_salvos.py).
+MESES = 28
 
 
 def sem_peso(p: np.ndarray, taxa: float) -> np.ndarray:

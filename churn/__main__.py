@@ -51,6 +51,9 @@ def main(argv=None):
     if p.parse_args(argv).comando == "validar":
         r = M.validar(A.treino())
         assert r["escolhido"] == A.ESCOLHA["escolhido"], r["escolhido"]
+        regra = A.regra_no_treino(r["previsoes"][r["escolhido"]])
+        assert regra == {k: A.ESCOLHA[k] for k in regra}, regra
+        print(regra)
         print({n: br(float(v.mean()), 4) for n, v in r["ap"].items()}, r["escolhido"])
         return
     graficos.todos(RAIZ / "imagens")

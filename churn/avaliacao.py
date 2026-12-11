@@ -33,6 +33,20 @@ def chance(nome: str, d: pd.DataFrame) -> np.ndarray:
     return C.sem_peso(p, tr["cancelou"].mean()) if nome == "logística com pesos" else p
 
 
+def regra_no_treino(previsoes: pd.Series) -> dict:
+    """Limiar e ganho de cada regra nas previsões fora da amostra do treino: o que fica em docs/escolha.json."""
+    tr = treino()
+    d = tr.loc[previsoes.index]
+    p = previsoes.to_numpy()
+    if ESCOLHA["escolhido"] == "logística com pesos":
+        p = C.sem_peso(p, tr["cancelou"].mean())
+    limiar = C.melhor_limiar(d, p)
+    ganhos = {"ninguém": 0.0, "todos": C.ganho(d, np.ones(len(d), bool)), "projeto 12": C.ganho(d, C.regra_projeto12(d)),
+              "limiar único": C.ganho(d, p >= limiar), "valor esperado": C.ganho(d, C.regra_valor(d, p))}
+    return {"limiar": round(limiar, 4), "ganho_treino": {k: round(v) for k, v in ganhos.items()},
+            "regra": max(ganhos, key=ganhos.get)}
+
+
 def regras(d: pd.DataFrame, p: np.ndarray) -> dict:
     return {"ninguém": np.zeros(len(d), bool), "todos": np.ones(len(d), bool), "projeto 12": C.regra_projeto12(d),
             "limiar único": C.regra_limiar(d, p, ESCOLHA["limiar"]), "valor esperado": C.regra_valor(d, p)}

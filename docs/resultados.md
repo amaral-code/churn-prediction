@@ -29,13 +29,13 @@ Chance média corrigida da escolhida: 6,0%; cancelamento real: 4,7%.
 | Regra | Contatos | Acertos | Precisão | Cobertura | Ganho | IC 95% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ninguém | 0 | 0 |  | 0,0% | R$ 0 | R$ 0 a R$ 0 |
-| todos | 1196 | 56 | 4,7% | 100,0% | R$ -260.837 | R$ -333.523 a R$ -181.526 |
-| projeto 12 | 435 | 27 | 6,2% | 48,2% | R$ -86.359 | R$ -129.194 a R$ -39.919 |
-| limiar único | 132 | 17 | 12,9% | 30,4% | R$ 20.064 | R$ -17.488 a R$ 66.211 |
-| valor esperado (escolhida) | 198 | 16 | 8,1% | 28,6% | R$ 31.306 | R$ -20.316 a R$ 91.282 |
+| todos | 1196 | 56 | 4,7% | 100,0% | R$ 29.248 | R$ -126.804 a R$ 202.952 |
+| projeto 12 | 435 | 27 | 6,2% | 48,2% | R$ 30.497 | R$ -61.273 a R$ 134.729 |
+| limiar único | 699 | 45 | 6,4% | 80,4% | R$ 143.399 | R$ 1.371 a R$ 302.897 |
+| valor esperado (escolhida) | 489 | 33 | 6,7% | 58,9% | R$ 211.796 | R$ 64.820 a R$ 369.904 |
 
-A lista empata se o contato segurar 14,3% de quem ia sair (a premissa é 20%).
+A lista empata se o contato segurar 9,6% de quem ia sair (a premissa é 20%).
 
 ## Lista de 30/11/2026
 
-390 clientes ativos, 64 para contatar.
+390 clientes ativos, 165 para contatar.

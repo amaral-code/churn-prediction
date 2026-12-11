@@ -68,8 +68,8 @@ def test_balancear_infla_a_chance_e_a_correcao_conserta():
 
 def test_ganho_na_ponta_do_lapis():
     d = pd.DataFrame({"cancelou": [1, 0], "mrr": [1000.0, 1000.0]})
-    # salvo: 20% × 70% × 12 × 1.000 = 1.680; cada contato custa 400
-    assert C.ganho(d, np.array([True, True])) == pytest.approx(1680 - 800)
+    # salvo: 20% × 70% × 28 × 1.000 = 3.920; cada contato custa 400
+    assert C.ganho(d, np.array([True, True])) == pytest.approx(3920 - 800)
     assert C.ganho(d, np.array([False, False])) == 0
 
 
@@ -77,10 +77,11 @@ def test_numeros_do_teste():
     te = A.teste()
     r = A.por_regra(te, A.chance(A.ESCOLHA["escolhido"], te))
     assert (len(te), te["cancelou"].sum()) == (1196, 56)
-    assert r["contatos"].tolist() == [0, 1196, 435, 132, 198] and r["acertos"].tolist() == [0, 56, 27, 17, 16]
+    assert r["contatos"].tolist() == [0, 1196, 435, 699, 489] and r["acertos"].tolist() == [0, 56, 27, 45, 33]
     v = r.loc["valor esperado"]
-    assert round(v["ganho"]) == 31306 and v["baixo"] < 0 < v["alto"]   # não dá para prometer lucro
-    assert r.loc["todos", "alto"] < 0 and r.loc["projeto 12", "alto"] < 0
+    assert round(v["ganho"]) == 211_796 and v["baixo"] > 0    # com 28 meses, o intervalo inteiro fica acima de zero
+    # ligar para todos e a regra do projeto 12 já não dão prejuízo certo, mas o intervalo passa pelo zero
+    assert r.loc["todos", "baixo"] < 0 < r.loc["todos", "alto"] and r.loc["projeto 12", "baixo"] < 0
 
 
 def test_lista_versionada_e_atual():
@@ -94,7 +95,6 @@ def test_resultados_md_atual():
     assert (A.RAIZ / "docs/resultados.md").read_text(encoding="utf-8") == resultados_md()
 
 
-@pytest.mark.xfail(strict=True, reason="achado: cliente salvo vale 12 meses de receita, e pelo gerador fica 44")
 def test_meses_do_cliente_salvo_vem_dos_dados():
     r = pd.read_csv(A.RAIZ / "resultados/meses_salvos.csv").set_index("conta")
     # a estimativa com os dados do treino (28 meses) fica abaixo da verdade (44): é conservadora, e 12 está longe das duas
